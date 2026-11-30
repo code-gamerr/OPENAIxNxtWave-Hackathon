@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 interface MapViewProps {
@@ -73,7 +73,7 @@ export const MapView: React.FC<MapViewProps> = ({ className = '' }) => {
           });
         });
 
-        map.current.on('error', (e) => {
+        map.current.on('error', (e: maplibregl.ErrorEvent) => {
           console.error('Map error:', e);
           setError(`Failed to load map: ${e.error?.message || 'Unknown error'}`);
           setLoading(false);

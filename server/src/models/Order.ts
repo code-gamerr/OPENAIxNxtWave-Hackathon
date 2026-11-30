@@ -25,9 +25,8 @@ const orderSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-orderSchema.pre('save', function(next) {
+orderSchema.pre('save', function() {
   this.updatedAt = new Date();
-  next();
 });
 
 export const Order = mongoose.model('Order', orderSchema);

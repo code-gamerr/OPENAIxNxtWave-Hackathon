@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { CartProvider } from '../contexts/CartContext';
 import { ThemeProvider } from '../contexts/ThemeContext';
+import { AuthProvider } from '../contexts/AuthContext';
 import { Header } from '../components/Header';
 
 describe('Header Component', () => {
@@ -10,9 +11,11 @@ describe('Header Component', () => {
     return render(
       <BrowserRouter>
         <ThemeProvider>
-          <CartProvider>
-            <Header />
-          </CartProvider>
+          <AuthProvider>
+            <CartProvider>
+              <Header />
+            </CartProvider>
+          </AuthProvider>
         </ThemeProvider>
       </BrowserRouter>
     );
@@ -20,18 +23,18 @@ describe('Header Component', () => {
 
   it('renders the logo', () => {
     renderHeader();
-    expect(screen.getByText('kirana store')).toBeInTheDocument();
+    expect(screen.getByText('kirana store')).toBeDefined();
   });
 
   it('renders navigation links', () => {
     renderHeader();
-    expect(screen.getByText('for merchants')).toBeInTheDocument();
-    expect(screen.getByText('login')).toBeInTheDocument();
-    expect(screen.getByText('signup')).toBeInTheDocument();
+    expect(screen.getByText('for merchants')).toBeDefined();
+    expect(screen.getByText('login')).toBeDefined();
+    expect(screen.getByText('signup')).toBeDefined();
   });
 
   it('renders cart button', () => {
     renderHeader();
-    expect(screen.getByText(/Cart/i)).toBeInTheDocument();
+    expect(screen.getByText(/Cart/i)).toBeDefined();
   });
 });

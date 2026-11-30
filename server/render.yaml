@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: kiranaconnect-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: USE_MOCK_AI
+        value: true
+      - key: CLIENT_URL
+        sync: false
+    healthCheckPath: /health
+    
+# Instructions for deployment:
+# 1. Create a Render account and connect your GitHub repository
+# 2. Create a new Web Service and select this repository
+# 3. Render will automatically detect this render.yaml file
+# 4. Add the following environment variables in the Render dashboard:
+#    - MONGODB_URI: Your MongoDB connection string (Atlas or other)
+#    - OPENAI_API_KEY: Your OpenAI API key (optional if USE_MOCK_AI=true)
+#    - CLIENT_URL: Your frontend URL (Vercel deployment URL)
+# 5. Deploy!
