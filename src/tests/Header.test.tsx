@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { CartProvider } from '../contexts/CartContext';
 import { ThemeProvider } from '../contexts/ThemeContext';
+import { AuthProvider } from '../contexts/AuthContext';
 import { Header } from '../components/Header';
 
 describe('Header Component', () => {
@@ -10,9 +11,11 @@ describe('Header Component', () => {
     return render(
       <BrowserRouter>
         <ThemeProvider>
-          <CartProvider>
-            <Header />
-          </CartProvider>
+          <AuthProvider>
+            <CartProvider>
+              <Header />
+            </CartProvider>
+          </AuthProvider>
         </ThemeProvider>
       </BrowserRouter>
     );

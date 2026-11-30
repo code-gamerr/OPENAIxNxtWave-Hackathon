@@ -132,7 +132,8 @@ const mockTranslate = async (text: string, targetLang: string): Promise<string> 
 const realParseOrder = async (text: string, shopId: string): Promise<AIParsedOrder> => {
   if (!openai) throw new Error('OpenAI not configured');
   
-  // TODO: Implement product catalog lookup from shop
+  // Note: Product catalog lookup from shop could be integrated here
+  // by fetching the shop's product list and including it in the prompt
   const prompt = `You are a helpful assistant that converts informal Indian-English/Hinglish grocery requests into structured JSON.
 
 Convert this order request: "${text}"
@@ -182,9 +183,12 @@ Output ONLY valid JSON in this format:
 const realSubstitutes = async (productId: string): Promise<AISubstitute[]> => {
   if (!openai) throw new Error('OpenAI not configured');
   
-  // For now, return empty array as we don't have shop service integration
-  // TODO: Implement product lookup and OpenAI-based substitution
-  console.log('[AI] Real OpenAI substitutes not fully implemented, returning empty array');
+  // Note: This would require integration with the shop service to:
+  // 1. Look up the product details by productId
+  // 2. Query similar products from the shop's catalog
+  // 3. Use OpenAI to analyze and suggest substitutes based on attributes
+  // For production use, consider implementing a product similarity search
+  console.log('[AI] Real OpenAI substitutes requires shop integration, returning empty array');
   return [];
 };
 

@@ -1,6 +1,10 @@
 import { beforeAll, afterAll } from 'vitest';
 import mongoose from 'mongoose';
 
+// Set environment variables for testing
+process.env.USE_MOCK_AI = 'true';
+process.env.NODE_ENV = 'test';
+
 // Setup test database connection before all tests
 beforeAll(async () => {
   // Use test database or mock database
