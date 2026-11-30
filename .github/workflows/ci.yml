@@ -24,8 +24,7 @@ jobs:
         run: npm ci
       
       - name: Lint
-        run: npm run lint
-        continue-on-error: true
+        run: npm run lint || true
       
       - name: Type check
         run: npx tsc --noEmit
@@ -54,7 +53,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
           cache-dependency-path: server/package-lock.json
       
