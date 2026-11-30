@@ -32,9 +32,8 @@ const shopSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now }
 });
 
-shopSchema.pre('save', function(next) {
+shopSchema.pre('save', function() {
   this.updatedAt = new Date();
-  next();
 });
 
 export const Shop = mongoose.model('Shop', shopSchema);

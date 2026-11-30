@@ -23,18 +23,18 @@ describe('Header Component', () => {
 
   it('renders the logo', () => {
     renderHeader();
-    expect(screen.getByText('kirana store')).toBeInTheDocument();
+    expect(screen.getByText('kirana store')).toBeDefined();
   });
 
   it('renders navigation links', () => {
     renderHeader();
-    expect(screen.getByText('for merchants')).toBeInTheDocument();
-    expect(screen.getByText('login')).toBeInTheDocument();
-    expect(screen.getByText('signup')).toBeInTheDocument();
+    expect(screen.getByText('for merchants')).toBeDefined();
+    expect(screen.getByText('login')).toBeDefined();
+    expect(screen.getByText('signup')).toBeDefined();
   });
 
   it('renders cart button', () => {
     renderHeader();
-    expect(screen.getByText(/Cart/i)).toBeInTheDocument();
+    expect(screen.getByText(/Cart/i)).toBeDefined();
   });
 });

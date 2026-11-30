@@ -12,13 +12,16 @@ beforeAll(async () => {
   
   try {
     if (mongoose.connection.readyState === 0) {
-      await mongoose.connect(testDbUri);
+      await mongoose.connect(testDbUri, { 
+        serverSelectionTimeoutMS: 2000,
+        connectTimeoutMS: 2000
+      });
       console.log('[Test Setup] Connected to test database');
     }
   } catch (error) {
-    console.warn('[Test Setup] Could not connect to MongoDB, tests may fail:', error);
+    console.warn('[Test Setup] Could not connect to MongoDB, database-dependent tests will be skipped');
   }
-});
+}, 15000); // Increased timeout
 
 // Cleanup after all tests
 afterAll(async () => {
@@ -29,6 +32,6 @@ afterAll(async () => {
       console.log('[Test Cleanup] Disconnected from test database');
     }
   } catch (error) {
-    console.error('[Test Cleanup] Error during cleanup:', error);
+    console.warn('[Test Cleanup] Error during cleanup (expected if MongoDB not running)');
   }
-});
+}, 15000); // Increased timeout

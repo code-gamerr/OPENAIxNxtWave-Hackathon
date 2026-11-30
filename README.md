@@ -287,14 +287,31 @@ See API route files in `server/src/routes/` for detailed request/response schema
 - ✅ `.env` files excluded from git
 - ✅ Input sanitization
 - ✅ Authentication via Supabase
+- ✅ All dependencies upgraded (0 critical/high vulnerabilities)
+
+### ⚠️ Security Advisory: Keys in Git History
+
+**Important:** The following API keys exist in git commit history and **must be rotated**:
+
+1. **MapTiler API Key** - Was committed in `.env` file (now untracked)
+   - **Action Required:** Generate new key at https://cloud.maptiler.com/
+   - Risk: Allows unauthorized map tile requests
+
+2. **Supabase Anonymous Key** - Was hardcoded in `src/lib/supabase.ts` (now in env vars)
+   - **Note:** This key is public by design and safe to expose in client code
+   - **Critical:** Row Level Security (RLS) MUST be enabled on all Supabase tables
+   - **Action Required:** Verify RLS is enabled in Supabase dashboard
+
+The git history was not rewritten (no force-push) to preserve repository integrity. See `SECURITY.md` for complete details.
 
 ### Important Notes
 
 1. **Never commit `.env` files** - They are gitignored
 2. **Rotate API keys regularly** - Especially after team changes
-3. **Enable RLS on all Supabase tables** - Prevents unauthorized access
+3. **Enable RLS on all Supabase tables** - Prevents unauthorized access (CRITICAL for Supabase anon key)
 4. **Use environment variables** - In production deployments
 5. **Monitor rate limits** - Adjust based on your traffic
+6. **Review SECURITY.md** - For detailed security information
 
 ## Deployment
 
